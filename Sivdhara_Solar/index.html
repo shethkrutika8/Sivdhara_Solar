@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sivdhara Solar - Premium Solar Energy Solutions</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        header {
+            background: linear-gradient(135deg, #003D82 0%, #004B9C 100%);
+            padding: 1rem 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 3px solid #FF9900;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.8rem 0;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #FF9900;
+            display: flex;
+            align-items: center;
+            gap: 1.2rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .logo img {
+            height: 65px;
+            width: auto;
+            filter: drop-shadow(0 2px 4px rgba(255, 255, 255, 0.1));
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 3rem;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: white;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            padding: 0.5rem 0;
+            border-bottom: 2px solid transparent;
+            letter-spacing: 0.5px;
+        }
+
+        nav a:hover {
+            color: #FF9900;
+            border-bottom-color: #FF9900;
+        }
+
+        .cta-button {
+            background: #FF9900;
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: 5px;
+            text-decoration: none;
+            transition: background 0.3s;
+        }
+
+        .cta-button:hover {
+            background: #E68900;
+        }
+
+        /* Carousel Styles */
+        .carousel-section {
+            background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), url('assets/images/promotional_banner.jpg');
+            background-size: cover;
+            background-position: center;
+            height: 500px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .carousel-container {
+            position: relative;
+            width: 100%;
+            height: 100%;
+        }
+
+        .carousel-slide {
+            display: none;
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            top: 0;
+            left: 0;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .carousel-slide.active {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        .carousel-slide-1 {
+            background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), url('assets/images/promotional_banner.jpg') center/cover;
+        }
+
+        .carousel-slide-2 {
+            background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), url('assets/images/rooftop_installation.jpg') center/cover;
+        }
+
+        .carousel-content {
+            position: relative;
+            z-index: 2;
+            max-width: 600px;
+        }
+
+        .carousel-content h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            font-weight: bold;
+        }
+
+        .carousel-content p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+        }
+
+        .carousel-nav {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 10px;
+            z-index: 10;
+        }
+
+        .carousel-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.5);
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .carousel-dot.active {
+            background: white;
+        }
+
+        .carousel-arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(0, 0, 0, 0.5);
+            color: white;
+            border: none;
+            font-size: 2rem;
+            padding: 10px 15px;
+            cursor: pointer;
+            z-index: 10;
+            transition: background 0.3s;
+        }
+
+        .carousel-arrow:hover {
+            background: rgba(0, 0, 0, 0.8);
+        }
+
+        .carousel-prev {
+            left: 20px;
+        }
+
+        .carousel-next {
+            right: 20px;
+        }
+
+        /* Services Section */
+        .services-section {
+            padding: 4rem 0;
+            background: #f8f9fa;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: #003D82;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .service-card img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+
+        .service-content {
+            padding: 2rem;
+        }
+
+        .service-content h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #003D82;
+        }
+
+        .service-content p {
+            color: #666;
+            margin-bottom: 1rem;
+        }
+
+        /* Why Choose Us Section */
+        .why-choose-section {
+            padding: 4rem 0;
+            background: white;
+        }
+
+        .why-choose-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .why-choose-content img {
+            width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .why-choose-text h2 {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            color: #003D82;
+        }
+
+        .why-choose-text ul {
+            list-style: none;
+            margin-bottom: 1.5rem;
+        }
+
+        .why-choose-text li {
+            padding: 0.8rem 0;
+            border-bottom: 1px solid #eee;
+            color: #555;
+            font-size: 1rem;
+        }
+
+        .why-choose-text li:before {
+            content: "✓ ";
+            color: #FF9900;
+            font-weight: bold;
+            margin-right: 0.8rem;
+        }
+
+        /* About Solar Energy Section */
+        .about-solar-section {
+            padding: 4rem 0;
+            background: #f8f9fa;
+        }
+
+        .about-solar-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .benefit-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            border-left: 5px solid #FF9900;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .benefit-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: #003D82;
+        }
+
+        .benefit-card p {
+            color: #666;
+            line-height: 1.8;
+        }
+
+        /* Footer */
+        footer {
+            background: #003D82;
+            color: white;
+            padding: 3rem 0 1rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h4 {
+            margin-bottom: 1rem;
+            color: #FF9900;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-section a {
+            color: #ddd;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: #FF9900;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        @media (max-width: 768px) {
+            nav ul {
+                gap: 1rem;
+                font-size: 0.9rem;
+            }
+
+            .carousel-content h1 {
+                font-size: 2rem;
+            }
+
+            .carousel-content p {
+                font-size: 1rem;
+            }
+
+            .why-choose-content {
+                grid-template-columns: 1fr;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            #contact>.container>div {
+                grid-template-columns: 1fr !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header/Navigation -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <img src="assets/images/logo.png" alt="Sivdhara Solar Logo">
+                    <span>SHIVDHARA SOLAR</span>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#services">Services</a></li>
+                        <li><a href="#why-us">Areas</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Carousel Section -->
+    <section class="carousel-section" id="home">
+        <div class="carousel-container">
+            <div class="carousel-slide active carousel-slide-1"></div>
+            <div class="carousel-slide carousel-slide-2"></div>
+
+            <div class="carousel-content">
+                <h1>Clean Energy for a Better Future</h1>
+                <p>Harness the power of the sun with Sivdhara Solar's premium solar energy solutions</p>
+                <a href="#contact" class="cta-button" style="display: inline-block;">Explore Solutions</a>
+            </div>
+
+            <button class="carousel-arrow carousel-prev" onclick="changeSlide(-1)">❮</button>
+            <button class="carousel-arrow carousel-next" onclick="changeSlide(1)">❯</button>
+
+            <div class="carousel-nav">
+                <span class="carousel-dot active" onclick="currentSlide(0)"></span>
+                <span class="carousel-dot" onclick="currentSlide(1)"></span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services-section" id="services">
+        <div class="container">
+            <h2 class="section-title">Our Solar Solutions</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <img src="assets/images/residential.jpg" alt="Residential Solar">
+                    <div class="service-content">
+                        <h3>Residential</h3>
+                        <p>Reduce your electricity bills and carbon footprint with our premium home solar installations.
+                            Perfect for homeowners looking to save money and the environment.</p>
+                        <a href="#contact" class="cta-button"
+                            style="display: inline-block; padding: 0.6rem 1.2rem; font-size: 0.9rem;">Learn More</a>
+                    </div>
+                </div>
+
+                <div class="service-card">
+                    <img src="assets/images/commercial.jpg" alt="Commercial Solar">
+                    <div class="service-content">
+                        <h3>Commercial</h3>
+                        <p>Sustainable energy solutions designed to lower operational costs for your business. Reduce
+                            overhead expenses while supporting environmental sustainability.</p>
+                        <a href="#contact" class="cta-button"
+                            style="display: inline-block; padding: 0.6rem 1.2rem; font-size: 0.9rem;">Learn More</a>
+                    </div>
+                </div>
+
+                <div class="service-card">
+                    <img src="assets/images/industrial.jpg" alt="Industrial Solar">
+                    <div class="service-content">
+                        <h3>Industrial</h3>
+                        <p>Large-scale solar power plants for maximum efficiency and energy independence. Ideal for
+                            industrial facilities requiring significant power generation.</p>
+                        <a href="#contact" class="cta-button"
+                            style="display: inline-block; padding: 0.6rem 1.2rem; font-size: 0.9rem;">Learn More</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us Section -->
+    <section class="why-choose-section" id="why-us">
+        <div class="container">
+            <h2 class="section-title">Why Choose Sivdhara Solar?</h2>
+            <div class="why-choose-content">
+                <img src="assets/images/installation_work.jpg" alt="Professional Solar Installation">
+                <div class="why-choose-text">
+                    <h2>Expert Solar Installation & Service</h2>
+                    <ul>
+                        <li>20+ years of experience in solar energy solutions</li>
+                        <li>Certified professional installation teams</li>
+                        <li>High-quality solar panels with 25-year warranty</li>
+                        <li>Complete system monitoring and maintenance support</li>
+                        <li>Competitive pricing with flexible financing options</li>
+                        <li>Quick ROI - save 30-50% on electricity costs</li>
+                        <li>Environmentally friendly energy solutions</li>
+                        <li>24/7 customer support and service</li>
+                    </ul>
+                    <a href="#contact" class="cta-button">Schedule Free Consultation</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Solar Energy Section -->
+    <section class="about-solar-section" id="about">
+        <div class="container">
+            <h2 class="section-title">Solar Energy - The Future of Power</h2>
+            <p style="font-size: 1.1rem; color: #555; margin-bottom: 2rem; line-height: 1.8;">
+                Solar energy is the cleanest and most abundant renewable energy source available today. As we face
+                increasing energy demands and environmental concerns, solar power offers a sustainable solution that
+                reduces reliance on fossil fuels, lowers electricity costs, and contributes to a healthier planet.
+                Sivdhara Solar specializes in converting sunlight into reliable, cost-effective power for homes and
+                businesses of all sizes.
+            </p>
+
+            <div class="about-solar-grid">
+                <div class="benefit-card">
+                    <h3>💰 Cost Savings</h3>
+                    <p>Solar panels help you save significantly on electricity bills. Most customers see returns on
+                        their investment within 5-7 years, with savings continuing for the next 20-25 years.</p>
+                </div>
+
+                <div class="benefit-card">
+                    <h3>🌍 Environmental Benefits</h3>
+                    <p>Solar energy is 100% renewable and produces zero emissions. One solar panel can reduce CO2
+                        emissions by approximately 3.6 tons over its lifetime.</p>
+                </div>
+
+                <div class="benefit-card">
+                    <h3>⚡ Energy Independence</h3>
+                    <p>Generate your own power and reduce dependence on grid electricity. With battery storage options,
+                        you can even power your home during grid outages.</p>
+                </div>
+
+                <div class="benefit-card">
+                    <h3>📈 Increased Property Value</h3>
+                    <p>Studies show that homes with solar installations sell faster and at higher prices. Solar panels
+                        are seen as a valuable home upgrade by potential buyers.</p>
+                </div>
+
+                <div class="benefit-card">
+                    <h3>🛡️ Government Incentives</h3>
+                    <p>Take advantage of federal tax credits, state rebates, and other incentive programs that can
+                        significantly reduce your installation costs.</p>
+                </div>
+
+                <div class="benefit-card">
+                    <h3>🔧 Low Maintenance</h3>
+                    <p>Solar panels require minimal maintenance - just occasional cleaning and professional inspections.
+                        We provide complete maintenance packages for your peace of mind.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section style="padding: 4rem 0; background: #f8f9fa;" id="contact">
+        <div class="container">
+            <h2 class="section-title">Contact Us</h2>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; margin-top: 3rem;">
+                <!-- Left Side - Contact Information -->
+                <div>
+                    <!-- Call Us -->
+                    <div style="display: flex; align-items: flex-start; margin-bottom: 2.5rem;">
+                        <div
+                            style="width: 70px; height: 70px; background: #FF9900; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-right: 1.5rem; flex-shrink: 0;">
+                            <span style="font-size: 2rem;">📞</span>
+                        </div>
+                        <div>
+                            <h3 style="color: #003D82; margin-bottom: 0.8rem; font-size: 1.3rem;">Call Us</h3>
+                            <p style="margin: 0.5rem 0;">
+                                <a href="tel:+917227074478"
+                                    style="color: #003D82; text-decoration: none; font-weight: 600;">+91 72270 74478</a>
+                                <span style="color: #666; font-size: 0.9rem;"> (Jignesh)</span>
+                            </p>
+                            <p style="margin: 0.5rem 0;">
+                                <a href="tel:+919879142329"
+                                    style="color: #003D82; text-decoration: none; font-weight: 600;">+91 98791 42329</a>
+                                <span style="color: #666; font-size: 0.9rem;"> (Pravinbhai)</span>
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Email Us -->
+                    <div style="display: flex; align-items: flex-start; margin-bottom: 2.5rem;">
+                        <div
+                            style="width: 70px; height: 70px; background: #FF9900; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-right: 1.5rem; flex-shrink: 0;">
+                            <span style="font-size: 2rem;">✉️</span>
+                        </div>
+                        <div>
+                            <h3 style="color: #003D82; margin-bottom: 0.8rem; font-size: 1.3rem;">Email Us</h3>
+                            <p style="margin: 0;">
+                                <a href="mailto:shivdharasolar03@gmail.com"
+                                    style="color: #666; text-decoration: none; font-weight: 500;">shivdharasolar03@gmail.com</a>
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Location -->
+                    <div style="display: flex; align-items: flex-start;">
+                        <div
+                            style="width: 70px; height: 70px; background: #FF9900; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-right: 1.5rem; flex-shrink: 0;">
+                            <span style="font-size: 2rem;">📍</span>
+                        </div>
+                        <div>
+                            <h3 style="color: #003D82; margin-bottom: 0.8rem; font-size: 1.3rem;">Location</h3>
+                            <p style="margin: 0; color: #666;">
+                                <a href="#" style="color: #003D82; text-decoration: none; font-weight: 500;">Rajkot,
+                                    Gujarat</a>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Side - Contact Form -->
+                <div>
+                    <form
+                        style="background: white; padding: 2rem; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.08);">
+                        <!-- Your Name -->
+                        <div style="margin-bottom: 1.5rem;">
+                            <label style="display: block; margin-bottom: 0.5rem; font-weight: 600; color: #003D82;">Your
+                                Name</label>
+                            <input type="text" placeholder="Enter your full name"
+                                style="width: 100%; padding: 0.8rem; border: 1px solid #ddd; border-radius: 5px; font-size: 1rem; font-family: inherit;"
+                                required>
+                        </div>
+
+                        <!-- Your Phone Number -->
+                        <div style="margin-bottom: 1.5rem;">
+                            <label style="display: block; margin-bottom: 0.5rem; font-weight: 600; color: #003D82;">Your
+                                Phone Number</label>
+                            <input type="tel" placeholder="Enter your phone number"
+                                style="width: 100%; padding: 0.8rem; border: 1px solid #ddd; border-radius: 5px; font-size: 1rem; font-family: inherit;"
+                                required>
+                        </div>
+
+                        <!-- Your Email Address -->
+                        <div style="margin-bottom: 1.5rem;">
+                            <label style="display: block; margin-bottom: 0.5rem; font-weight: 600; color: #003D82;">Your
+                                Email Address</label>
+                            <input type="email" placeholder="Enter your email address"
+                                style="width: 100%; padding: 0.8rem; border: 1px solid #ddd; border-radius: 5px; font-size: 1rem; font-family: inherit;"
+                                required>
+                        </div>
+
+                        <!-- Select Service Type -->
+                        <div style="margin-bottom: 1.5rem;">
+                            <label
+                                style="display: block; margin-bottom: 0.5rem; font-weight: 600; color: #003D82;">Select
+                                Service Type</label>
+                            <select
+                                style="width: 100%; padding: 0.8rem; border: 1px solid #ddd; border-radius: 5px; font-size: 1rem; font-family: inherit; background: white; cursor: pointer;"
+                                required>
+                                <option value="">Choose a service type</option>
+                                <option value="residential">Residential Solar</option>
+                                <option value="commercial">Commercial Solar</option>
+                                <option value="industrial">Industrial Solar</option>
+                                <option value="maintenance">Maintenance & Support</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+
+                        <!-- Your Message -->
+                        <div style="margin-bottom: 1.5rem;">
+                            <label style="display: block; margin-bottom: 0.5rem; font-weight: 600; color: #003D82;">Your
+                                Message (Optional)</label>
+                            <textarea placeholder="e.g., I want a quote for a 3kW rooftop system"
+                                style="width: 100%; padding: 0.8rem; border: 1px solid #ddd; border-radius: 5px; font-size: 1rem; font-family: inherit; min-height: 120px; resize: vertical;"></textarea>
+                        </div>
+
+                        <!-- Submit Button -->
+                        <button type="submit" class="cta-button"
+                            style="width: 100%; padding: 1rem; font-size: 1rem; border: none; cursor: pointer; font-weight: 600;">
+                            Send Message
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>About Us</h4>
+                    <p style="color: #ccc; font-size: 0.95rem;">Sivdhara Solar is committed to providing high-quality
+                        solar energy solutions for residential, commercial, and industrial applications.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#services">Services</a></li>
+                        <li><a href="#why-us">Why Choose Us</a></li>
+                        <li><a href="#about">About Solar</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact Info</h4>
+                    <ul>
+                        <li><a href="tel:+917227074478">+91 72270 74478</a></li>
+                        <li><a href="tel:+919879142329">+91 98791 42329</a></li>
+                        <li><a href="mailto:shivdharasolar03@gmail.com">shivdharasolar03@gmail.com</a></li>
+                        <li><a href="https://www.facebook.com/shivdharasolar37/" target="_blank">Facebook</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Service Hours</h4>
+                    <p style="color: #ccc; font-size: 0.95rem;">Mon - Fri: 9:00 AM - 6:00 PM<br>Sat: 10:00 AM - 4:00
+                        PM<br>Sun: Closed</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Sivdhara Solar. All rights reserved. | Sustainable Energy for a Better Tomorrow</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        let currentSlideIndex = 0;
+        const slides = document.querySelectorAll('.carousel-slide');
+        const dots = document.querySelectorAll('.carousel-dot');
+
+        function showSlide(index) {
+            slides.forEach(slide => slide.classList.remove('active'));
+            dots.forEach(dot => dot.classList.remove('active'));
+
+            slides[index].classList.add('active');
+            dots[index].classList.add('active');
+        }
+
+        function changeSlide(direction) {
+            currentSlideIndex = (currentSlideIndex + direction + slides.length) % slides.length;
+            showSlide(currentSlideIndex);
+        }
+
+        function currentSlide(index) {
+            currentSlideIndex = index;
+            showSlide(currentSlideIndex);
+        }
+
+        // Auto-advance carousel every 5 seconds
+        setInterval(() => {
+            changeSlide(1);
+        }, 5000);
+
+        // Smooth scroll for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>
